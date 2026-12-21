@@ -731,6 +731,23 @@ footer a:first-child{margin-left:0}
       <p class="cctv-foot">Screen recording of the Deep World Model live view · camera feeds shown for illustration · in the model, people are anonymous tracks</p>
     </div>
 
+    <div class="cctv" id="live-3d">
+      <div class="cctv-top rv">
+        <div><p class="note">Latest progress · December 2026 · live camera stream</p><h3>Then we switched it to live.<br><span class="gt">Under four seconds behind reality.</span></h3></div>
+        <p class="sub">One ordinary wide‑angle camera, streaming live. The model finds each person in the frame, works out where they are in the hall, and moves an avatar to that spot in 3D. Someone walks in, and seconds later they walk into the world model. This is the feed a robot, an operator or an AI agent can act on.</p>
+      </div>
+      <div class="cctv-vid rv">
+        <video id="livev" style="aspect-ratio:1248/650" src="assets/video/cctv-live-3d.mp4" poster="assets/video/cctv-live-3d-poster.jpg" muted loop playsinline preload="none" controls aria-label="One live CCTV camera, blurred for privacy, driving a live 3D model of a waiting hall in which each detected person appears as an avatar"></video>
+      </div>
+      <div class="cctv-stats rv">
+        <div><b>1</b><span>ordinary camera drives the whole scene</span></div>
+        <div><b>&lt; 4 s</b><span>from camera to 3D world, shown on screen throughout</span></div>
+        <div><b>Up to 12</b><span>people placed in 3D at the same moment</span></div>
+        <div><b>4+ fps</b><span>analysed live, frame after frame</span></div>
+      </div>
+      <p class="cctv-foot">Screen recording of a development build · camera feed blurred for privacy · positions update live, avatar poses are still approximate</p>
+    </div>
+
     <div class="clocks">
       <div class="clk rv"><span class="note">Structure</span><h3>Walls, floors, columns, stairs</h3><p>The skeleton. Built once from ambient signals and phones, and rebuilt only when the building is renovated.</p><b>Rarely changes</b></div>
       <div class="clk rv hot"><span class="note">Layout</span><h3>Kiosks, barriers, signage, seating, queues</h3><p>What operations move every day. Detected on CCTV and patched as a partial update to the affected micro‑zone.</p><b>Healed in under an hour</b></div>
@@ -1508,11 +1525,12 @@ new IntersectionObserver(es=>{if(app)app.autoRender=es[0].isIntersecting}).obser
 <script>
 /* cctv demo */
 (()=>{const v=document.getElementById('cctvv');if(!v)return;const bs=[...document.querySelectorAll('#beats button')],ts=bs.map(b=>+b.dataset.t);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35});io.observe(v);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.play().catch(()=>{})}else e.target.pause()}),{threshold:.35});io.observe(v);
 bs.forEach(b=>b.addEventListener('click',()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})}));
 v.addEventListener('timeupdate',()=>{const t=v.currentTime;let k=0;ts.forEach((x,i)=>{if(t>=x)k=i});const end=ts[k+1]??v.duration;bs.forEach((b,i)=>{b.classList.toggle('on',i===k);if(i===k)b.style.setProperty('--p',Math.min(100,(t-ts[k])/(end-ts[k])*100)+'%')})});
 const s=document.getElementById('cctvs');const lab=()=>{s.textContent=v.muted?'🔇 Sound off':'🔊 Sound on';s.setAttribute('aria-pressed',String(!v.muted))};
-s.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});lab()});v.addEventListener('volumechange',lab);})();
+s.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});lab()});v.addEventListener('volumechange',lab);
+const l=document.getElementById('livev');if(l)io.observe(l);})();
 </script>
 </body>
 </html>

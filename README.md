@@ -213,6 +213,18 @@ Two ordinary CCTV cameras, fused into the Deep World Model. Every traveller is d
 
 **2** existing cameras, no new hardware · **12** travellers tracked in under 30 seconds · **3** groups recognised · **1** shared metric 3D frame for every camera, robot and agent
 
+### ▶ Then we switched it to live. Under four seconds behind reality.
+
+<a href="https://collectiv-co.github.io/deep-world-model/#live-3d"><img src="docs/assets/video/cctv-live-3d-preview.webp" alt="One live CCTV camera, blurred for privacy, driving a live 3D model of a waiting hall in which each detected person appears as an avatar" width="100%"></a>
+
+<p align="center"><sub><b>Latest progress, December 2026.</b> One live camera, blurred for privacy. <a href="https://collectiv-co.github.io/deep-world-model/#live-3d"><b>Watch the full video ▶</b></a></sub></p>
+
+One ordinary wide‑angle camera, streaming live. The model finds each person in the frame, works out where they are in the hall, and moves an avatar to that spot in 3D. Someone walks in, and seconds later they walk into the world model. **This is the feed a robot, an operator or an AI agent can act on.**
+
+**1** ordinary camera · **under 4 s** from camera to 3D world · **up to 12** people placed at the same moment · **4+ fps** analysed live
+
+<sub>Screen recording of a development build. Positions update live; avatar poses are still approximate.</sub>
+
 | Layer | What it holds | How fast it updates |
 |---|---|---|
 | **Structure** | Walls, floors, columns, stairs | Rarely: built once from signals and phones, rebuilt on renovation |
